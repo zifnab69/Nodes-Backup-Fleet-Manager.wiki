@@ -1,3 +1,4 @@
+> 🇫🇷 **French below — Version française plus bas**
 ***
 
 MESHTASTIC CONFIG MANAGER v1.1
