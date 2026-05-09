@@ -349,7 +349,7 @@ Erreur "Cannot import protobuf"
 CHANGELOG
 ==========
 
-v1.1 (mai 2026)
+v1.2 (mai 2026)
   - Ajout onglet "Aide" dans l'interface
   - Export : lecture de l'appareil avant sélection du fichier de destination
   - Nommage automatique des fichiers avec short_name + 4 hex MAC
