@@ -20,6 +20,7 @@ Langage  : Python 3.10+
 Interface: Tkinter (GUI native Windows/Linux/macOS)
 Format   : EXE autonome (PyInstaller) ou script Python direct
 
+![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_vueprincipale1.jpg)
 
 PRÉREQUIS
 =========
@@ -51,6 +52,8 @@ L'interface est organisée en deux onglets principaux :
   - Onglet "Principal" : toutes les opérations de gestion
   - Onglet "Aide"      : guide d'utilisation intégré
 
+![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_aide.jpg)
+
 Sélection du port COM
 ---------------------
   - La liste des ports COM est détectée automatiquement au démarrage
@@ -58,6 +61,8 @@ Sélection du port COM
   - Le premier port disponible est pré-sélectionné
   - Cliquer "Détecter ports" pour actualiser la liste
   - Laisser le champ vide = scan automatique de tous les ports
+
+![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_port.jpg)
 
 Dossier de travail
 ------------------
@@ -74,6 +79,8 @@ Liste des fichiers
     - Type (backup complet ou profil flotte)
     - Région LoRa
     - Preset modem
+
+![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_files.jpg)
 
   Boutons disponibles sur le fichier sélectionné :
     - Actualiser       : recharger la liste
@@ -115,6 +122,8 @@ Export multi-nœuds (séquentiel)
 CONTENU DU FICHIER JSON EXPORTÉ
 =================================
 
+
+![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_json.jpg)
 Le fichier JSON contient les sections suivantes :
 
   _export_date     : date/heure de l'export
