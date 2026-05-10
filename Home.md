@@ -45,6 +45,7 @@ python meshtastic_config_manager_v1.1.py
 Installation from EXE:
 Run meshtastic_config_manager_v1.1.exe directly
 No Python installation required.
+
 USER INTERFACE
 ==============
 
@@ -52,7 +53,9 @@ The interface is organized in two main tabs and is EN and FR:
 
 - “Main” tab: all management operations
 - “Help” tab: built‑in usage guide
+
 _The language choice persists through the creation of an MBFM.json file alongside the executable_
+
 ![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_aide.jpg)
 
 
@@ -427,6 +430,7 @@ INTERFACE UTILISATEUR
 L'interface est organisée en deux onglets principaux en anglais ou en français:
   - Onglet "Principal" : toutes les opérations de gestion
   - Onglet "Aide"      : guide d'utilisation intégré
+
 _Le choix de la langue persiste par la création d'un fichier MBFM.json au niveau de l'exécutable_
 
 ![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_aide.jpg)
