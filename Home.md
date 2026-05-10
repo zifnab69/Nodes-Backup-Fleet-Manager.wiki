@@ -172,6 +172,8 @@ FLEET PROFILE
 
 The fleet profile is a stripped‑down version of a configuration, deployable on any node in the fleet.
 
+![alt](https://github.com/zifnab69/Meshtastic-Backup-Fleet-Manager/blob/30ae979c78ce3d67a6dc201652e997e620e3a79d/CM_fleet.jpg)
+
 Elements removed from the fleet profile:
 
 - owner (long_name, short_name, hw_model)
@@ -549,6 +551,8 @@ PROFIL FLOTTE
 
 Le profil flotte est une version épurée d'une configuration, déployable
 sur n'importe quel nœud de la flotte.
+
+![alt](https://github.com/zifnab69/Meshtastic-Backup-Fleet-Manager/blob/30ae979c78ce3d67a6dc201652e997e620e3a79d/CM_fleet.jpg)
 
 Éléments supprimés du profil flotte :
   - owner (long_name, short_name, hw_model)
