@@ -1,14 +1,14 @@
 > 🇫🇷 **French below — Version française plus bas**
 ***
 
-MESHTASTIC CONFIG MANAGER v1.1
+MESHTASTIC BACKUP & FLEET MANAGER v1.3
 User and Technical Documentation — Wiki
 =======================================
 
 PRESENTATION
 ============
 
-Meshtastic Config Manager is a Python graphical tool (Tkinter) that allows you to back up, restore, and deploy the complete configuration of Meshtastic devices via a USB/serial connection.
+Meshtastic Backup & fleet Manager is a Python graphical tool (Tkinter) that allows you to back up, restore, and deploy the complete configuration of Meshtastic devices via a USB/serial connection.
 
 It is intended for administrators of Meshtastic node fleets who want to manage their configurations in a reproducible, secure way without needing to use the command line.
 
@@ -48,11 +48,11 @@ No Python installation required.
 USER INTERFACE
 ==============
 
-The interface is organized in two main tabs:
+The interface is organized in two main tabs and is EN and FR:
 
 - “Main” tab: all management operations
 - “Help” tab: built‑in usage guide
-
+_The language choice persists through the creation of an MBFM.json file alongside the executable_
 ![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_aide.jpg)
 
 
@@ -333,34 +333,37 @@ hw_model empty
 
 CHANGELOG
 =========
+### v1.3 (May 10, 2026)
+- **🌐 FR/EN bilingual system**
+  - FR/EN selector in header (radio buttons)
+  - Language persistence in `config.json` (**EN default**)
+  - Instant switch, **no restart**
+  - Full help translated (**13 sections**)
+- **📐 Portable screen optimized UI**
+  - Window `860x780` (was `840x900`)
+  - **Export/Restore buttons side by side**
+- **📊 Enhanced file table**
+  - New **"Modem"** column (readable preset)
+  - **Resizable columns** (`minwidth`)
+  - **Click-to-sort** headers (`▲▼`)
+- **🐛 Fixes**
+  - Multi-node export (`ln_raw` bug)
 
-v1.2 (May 2026)
+### v1.2.1 (May 10, 2026)
+- **"Modem"** column + table improvements
+- Side-by-side buttons + portable screen
+- Multi-node export fixed
 
-- Added “Help” tab in the interface
-- Export: device is read before selecting destination file
-- Automatic file naming with short_name + 4 hex MAC
-- Multi‑node export with per‑node port selection, COM1 excluded
-- Multi‑node import: uses the file selected in the UI
-- COM1 automatically excluded from all port lists
-- Automatic port detection at startup
-- Full restore of channel PSK keys (bug fixed)
-- Channel restore order: secondary first, primary last
-- Restore of module_settings (position_precision, is_muted)
-- Full restore of security keys (including private_key)
-- Fleet profile: public_key AND private_key removed (admin_key kept)
-- hw_model converted from protobuf enum to readable name
-- short_name completed with last 4 hex of MAC address
-- “Edit key fields” button moved into the file toolbar
-- “Multi‑node export” button activated (previously dead code)
-- owner section: 5 successive fallback methods for retrieval
 
-v1.0 (initial)
+### v1.2 (May 09, 2026) — Initial source file
+- 📥 **Multi-node import** (batch deployment)
+- 🚀 **Fleet Profile** (stripped config)
+- ✏ **Key fields editor** (owner/LoRa/channels)
+- 👁 **Integrated JSON viewer**
+- 📋 **File copy/delete**
+- 🔍 **Auto USB port detection** (COM1 excluded)
 
-- Full configuration export/import
-- Fleet profile generation
-- Integrity validation
-- Key‑field editor
-- JSON file viewing and management
+
 
 ***
 
@@ -421,9 +424,10 @@ Installation depuis l'EXE :
 INTERFACE UTILISATEUR
 =====================
 
-L'interface est organisée en deux onglets principaux :
+L'interface est organisée en deux onglets principaux en anglais ou en français:
   - Onglet "Principal" : toutes les opérations de gestion
   - Onglet "Aide"      : guide d'utilisation intégré
+_Le choix de la langue persiste par la création d'un fichier MBFM.json au niveau de l'exécutable_
 
 ![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_aide.jpg)
 
@@ -722,28 +726,34 @@ Erreur "Cannot import protobuf"
 CHANGELOG
 ==========
 
-v1.2 (mai 2026)
-  - Ajout onglet "Aide" dans l'interface
-  - Export : lecture de l'appareil avant sélection du fichier de destination
-  - Nommage automatique des fichiers avec short_name + 4 hex MAC
-  - Export multi-nœuds avec sélection de port par nœud, COM1 exclu
-  - Import multi-nœuds : utilise le fichier sélectionné dans l'UI
-  - COM1 automatiquement exclu de toutes les listes de ports
-  - Détection automatique des ports au démarrage
-  - Restauration complète des clés PSK des canaux (bug corrigé)
-  - Ordre de restauration des canaux : secondaires d'abord, primaire en dernier
-  - Restauration de module_settings (position_precision, is_muted)
-  - Restauration complète des clés de sécurité (private_key incluse)
-  - Profil flotte : suppression public_key ET private_key (admin_key conservée)
-  - hw_model converti depuis enum protobuf en nom lisible
-  - short_name complété avec les 4 derniers hex de l'adresse MAC
-  - Bouton "Éditer champs clés" déplacé dans la barre fichiers
-  - Activation du bouton "Export multi-nœuds" (précédemment code mort)
-  - Section owner : 5 méthodes de fallback successives pour la récupération
+### v1.3 (10 mai 2026)
+- **🌐 Système bilingue FR/EN**
+  - Sélecteur FR/EN dans l'en-tête (boutons radio)
+  - Persistance langue dans `config.json` (**EN par défaut**)
+  - Changement instantané, **sans redémarrage**
+  - Aide complète traduite (**13 sections**)
+- **📐 UI optimisée écran portable**
+  - Fenêtre `860x780` (vs `840x900`)
+  - Boutons **Export/Restore côte à côte**
+- **📊 Tableau fichiers amélioré**
+  - Nouvelle colonne **"Modem"** (preset lisible)
+  - Colonnes **redimensionnables** (`minwidth`)
+  - **Tri cliquable** (en-têtes `▲▼`)
+- **🐛 Corrections**
+  - Export multi-nœuds (`ln_raw` bug)
 
-v1.0 (initial)
-  - Export/import configuration complète
-  - Génération profil flotte
-  - Validation d'intégrité
-  - Éditeur de champs clés
-  - Visualisation et gestion des fichiers JSON
+### v1.2.1 (10 mai 2026)
+- Colonne **"Modem"** + tableau amélioré
+- Boutons côte à côte + écran portable
+- Export multi-nœuds corrigé
+
+### v1.3 (10 mai 2026)
+- Correction `NameError ln_raw` dans export multi
+
+### v1.2 (09 mai 2026) — Fichier source initial
+- 📥 **Import multi-nœuds** (déploiement série)
+- 🚀 **Profil Flotte** (config épurée)
+- ✏ **Éditeur champs clés** (owner/LoRa/canaux)
+- 👁 **Viewer JSON** intégré
+- 📋 **Copie/suppression** fichiers
+- 🔍 **Détection ports USB** auto (COM1 exclu)
