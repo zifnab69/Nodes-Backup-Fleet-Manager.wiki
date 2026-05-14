@@ -1,14 +1,14 @@
 > 🇫🇷 **French below — Version française plus bas**
 ***
 
-MESHTASTIC BACKUP & FLEET MANAGER v1.3
+NODES BACKUP & FLEET MANAGER v1.3
 User and Technical Documentation — Wiki
 =======================================
 
 PRESENTATION
 ============
 
-Meshtastic Backup & fleet Manager is a Python graphical tool (Tkinter) that allows you to back up, restore, and deploy the complete configuration of Meshtastic devices via a USB/serial connection.
+Nodes Backup & fleet Manager is a Python graphical tool (Tkinter) that allows you to back up, restore, and deploy the complete configuration of Meshtastic devices via a USB/serial connection.
 
 It is intended for administrators of Meshtastic node fleets who want to manage their configurations in a reproducible, secure way without needing to use the command line.
 
@@ -377,7 +377,7 @@ CHANGELOG
 
 
 
-MESHTASTIC CONFIG MANAGER v1.2
+NODES CONFIG MANAGER v1.2
 Wiki — Documentation utilisateur et technique
 ===============================================
 
@@ -385,7 +385,7 @@ Wiki — Documentation utilisateur et technique
 PRÉSENTATION
 ============
 
-Meshtastic Config Manager est un outil graphique Python (Tkinter) permettant
+Nodes Config Manager est un outil graphique Python (Tkinter) permettant
 de sauvegarder, restaurer et déployer la configuration complète d'appareils
 Meshtastic via liaison USB/série.
 
