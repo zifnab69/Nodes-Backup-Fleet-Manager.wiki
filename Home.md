@@ -287,6 +287,8 @@ The “Edit key fields” button (between “View content” and “Copy file”
 
 Changes are saved directly into the selected NBFM file.
 
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/0b38d2126ee034f87f8ae66a801327a3683da5d1/ADC.jpg)
+
 FILE NAMING
 ===========
 
@@ -675,6 +677,7 @@ permet de modifier les champs essentiels d'un fichier NBFM sans éditeur externe
 
 Les modifications sont sauvegardées directement dans le fichier NBFM sélectionné.
 
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/0b38d2126ee034f87f8ae66a801327a3683da5d1/ADC.jpg)
 
 NOMMAGE DES FICHIERS
 =====================
