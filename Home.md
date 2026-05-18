@@ -88,13 +88,14 @@ Displays all MBFM / JSON files ( with .MBFM extension) in the working directory 
 - Source device (long_name)
 - Type (full backup or fleet profile)
 - LoRa region
-- Modem preset[^1]
+- Modem preset
+- Channels (0-1) names
 
 Buttons available for the selected file:
 
 - Refresh         : reload the list
 - View content    : display formatted JSON
-- Edit key fields : modify essential fields (region, modem, owner)
+- Edit key fields : modify essential fields (region, modem, owner, channel name)
 - Copy file       : copy the JSON file to another folder
 - Delete          : delete the file
 - Choose another file : browse folders to select a .MBFM
@@ -105,13 +106,13 @@ EXPORT (READING FROM DEVICE)
 Full config export
 ------------------
 1. Plug in the device and select the COM port
-2. Click “EXPORT FULL CONFIG → JSON”
+2. Click “EXPORT FULL CONFIG → NBFM”
 3. The device is read first
 4. A save dialog opens with an automatically suggested name
-File name format: meshtastic_NAME_XXXX_YYYYMMDD_HHMMSS.MBFM
+File name format: meshtastic_NAME_XXXX_YYYYMMDD_HHMMSS.NBFM
 where NAME = device short_name, XXXX = last 4 hex of MAC address
 Example: meshtastic_JMC_5F7B_20260509_095500.MBFM
-5. The MBFM file is saved in the working directory
+5. The NBFM file is saved in the working directory
 
 Multi‑node export (sequential)
 ------------------------------
@@ -153,7 +154,7 @@ security       : public key, private key, admin_key, flags
 module_config    : software modules
 mqtt, serial, range_test, telemetry, cannedmessage,
 audio, remotehardware, neighborinfo, ambientlighting,
-detectionsensor, paxcounter[^1]
+detectionsensor, paxcounter
 
 channels         : communication channels (0 to 7)
 index          : channel number (0 = primary)
@@ -189,6 +190,7 @@ Elements kept:
 - All LoRa configuration (region, preset, frequency, etc.)
 - All channels with their PSK keys
 - Modules, display, BT, position, power, device
+- ADC (by default) can be deleted in "Edit key Fields"
 
 Generation:
 
@@ -280,22 +282,24 @@ The “Edit key fields” button (between “View content” and “Copy file”
 - LoRa region
 - Modem preset
 - Channels (names)
+- Delete ann channels
+- Delete ADC
 
-Changes are saved directly into the selected MBFM file.
+Changes are saved directly into the selected NBFM file.
 
 FILE NAMING
 ===========
 
 Exported files follow this automatic format:
-meshtastic_[short_name]_[YYYYMMDD]_[HHMMSS].MBFM
+meshtastic_[short_name]_[YYYYMMDD]_[HHMMSS].NBFM
 
 Example:
-meshtastic_JMC_5F7B_20260509_095500.MBFM
+meshtastic_JMC_5F7B_20260509_095500.NBFM
 
 The short_name includes the last four hexadecimal characters of the device MAC address, which lets you uniquely identify each node even if two devices share the same user short_name.
 
 If retrieving the name fails, the fallback format is:
-meshtastic_backup_[YYYYMMDD]_[HHMMSS].MBFM
+meshtastic_backup_[YYYYMMDD]_[HHMMSS].NBFM
 
 BEHAVIOR WHEN A JSON FIELD IS MISSING
 =====================================
@@ -308,7 +312,7 @@ Warning: a field present with the default value of the type (0, false, “”) c
 BUILDING THE EXECUTABLE
 =======================
 
-pyinstaller --onefile --windowed meshtastic_config_manager_v1.1.py
+pyinstaller --onefile --windowed Nodes_Backup_Fleet8Manager_v1.7.py
 
 The EXE generated in dist/ is standalone and does not require Python to be installed.
 Typical size: 30 to 60 MB depending on bundled dependencies.
@@ -377,7 +381,7 @@ CHANGELOG
 
 
 
-NODES CONFIG MANAGER v1.2
+Nodes Backup & Fleet Manager V1.7
 Wiki — Documentation utilisateur et technique
 ===============================================
 
@@ -385,7 +389,7 @@ Wiki — Documentation utilisateur et technique
 PRÉSENTATION
 ============
 
-Nodes Config Manager est un outil graphique Python (Tkinter) permettant
+Nodes Backup & Fleet Manager est un outil graphique Python (Tkinter) permettant
 de sauvegarder, restaurer et déployer la configuration complète d'appareils
 Meshtastic via liaison USB/série.
 
@@ -394,7 +398,7 @@ gérer leurs configurations de manière reproductible, sécurisée et sans
 nécessiter de ligne de commande.
 
 Auteur   : Zifnab69_fr@yahoo.fr
-Version  : 1.2
+Version  : 1.7
 Langage  : Python 3.10+
 Interface: Tkinter (GUI native Windows/Linux/macOS)
 Format   : EXE autonome (PyInstaller) ou script Python direct
@@ -419,10 +423,10 @@ Matériel :
 
 Installation depuis le source :
   pip install meshtastic pyserial protobuf
-  python meshtastic_config_manager_v1.1.py
+  python Nodes_Backup_Fleet_Manaber_V1.7.py
 
 Installation depuis l'EXE :
-  Lancer directement meshtastic_config_manager_v1.1.exe
+  Lancer directement NBFM.exe
   Aucune installation Python requise.
 
 
@@ -455,7 +459,7 @@ Dossier de travail
 
 Liste des fichiers
 ------------------
-  Affiche tous les fichiers MBFM du dossier de travail avec :
+  Affiche tous les fichiers NBFM du dossier de travail avec :
     - Nom du fichier
     - Date d'export
     - Appareil source (long_name)
@@ -469,9 +473,9 @@ Liste des fichiers
     - Actualiser       : recharger la liste
     - Voir contenu     : afficher le JSON formaté
     - Éditer champs clés : modifier les champs essentiels (région, modem, owner)
-    - Copier fichier   : copier le fichier MBFM dans un autre dossier
+    - Copier fichier   : copier le fichier NBFM dans un autre dossier
     - Supprimer        : supprimer le fichier
-    - Choisir un autre fichier : parcourir les dossiers pour sélectionner un JSON
+    - Choisir un autre fichier : parcourir les dossiers pour sélectionner un NBFM
 
 
 EXPORT (LECTURE DEPUIS L'APPAREIL)
@@ -483,10 +487,10 @@ Export config complète
   2. Cliquer "EXPORTER CONFIG COMPLÈTE → JSON"
   3. L'appareil est lu en premier
   4. Une boîte de sauvegarde s'ouvre avec un nom suggéré automatiquement
-     Format du nom : meshtastic_NOM_XXXX_YYYYMMDD_HHMMSS.MBFM
+     Format du nom : meshtastic_NOM_XXXX_YYYYMMDD_HHMMSS.NBFM
      où NOM = short_name de l'appareil, XXXX = 4 derniers hex de l'adresse MAC
-     Exemple : meshtastic_JMC_5F7B_20260509_095500.MBFM
-  5. Le fichier JSON est sauvegardé dans le dossier de travail
+     Exemple : meshtastic_JMC_5F7B_20260509_095500.NBFM
+  5. Le fichier NBFM est sauvegardé dans le dossier de travail
 
 Export multi-nœuds (séquentiel)
 ---------------------------------
@@ -567,11 +571,13 @@ sur n'importe quel nœud de la flotte.
   - Toute la configuration LoRa (région, preset, fréquence...)
   - Tous les canaux avec leurs clés PSK
   - Modules, display, BT, position, power, device
+  - Le multiplicateur d'énergie ADC est conservé par défaut. Il est possible de le supprimer ensuite via "Edit key fields".
+
 
 Génération :
   1. Sélectionner un fichier backup dans la liste
   2. Cliquer "GÉNÉRER PROFIL FLOTTE"
-  3. Le fichier est sauvegardé avec le suffixe _fleet.MBFM
+  3. Le fichier est sauvegardé avec le suffixe _fleet.NBFM
 
 
 RESTAURATION (ÉCRITURE VERS L'APPAREIL)
@@ -664,6 +670,8 @@ permet de modifier les champs essentiels d'un fichier MBFM sans éditeur externe
   - Région LoRa
   - Modem preset
   - Canaux (noms)
+  - Suppression de tous les canaux
+  - Supprimer le multiplicateur d'énergie  (ADC Multiplier Override)
 
 Les modifications sont sauvegardées directement dans le fichier MBFM sélectionné.
 
@@ -672,7 +680,7 @@ NOMMAGE DES FICHIERS
 =====================
 
 Les fichiers exportés suivent ce format automatique :
-  meshtastic_[short_name]_[YYYYMMDD]_[HHMMSS].MBFM
+  meshtastic_[short_name]_[YYYYMMDD]_[HHMMSS].NBFM
 
 Exemple :
   meshtastic_JMC_5F7B_20260509_095500.MBFM
@@ -682,10 +690,10 @@ MAC de l'appareil, ce qui permet d'identifier chaque nœud de manière unique,
 même si deux appareils ont le même short_name utilisateur.
 
 En cas d'échec de récupération du nom, le format de repli est :
-  meshtastic_backup_[YYYYMMDD]_[HHMMSS].MBFM
+  meshtastic_backup_[YYYYMMDD]_[HHMMSS].NBFM
 
 
-COMPORTEMENT LORS D'UN CHAMP ABSENT DU MBFM
+COMPORTEMENT LORS D'UN CHAMP ABSENT DU NBFM
 =============================================
 
 Si une clé est absente du MBFM (ex: adc_multiplier supprimé manuellement),
@@ -701,10 +709,10 @@ plus sûr pour préserver une valeur existante.
 COMPILATION EN EXÉCUTABLE
 ==========================
 
-  pyinstaller --onefile --windowed meshtastic_config_manager_v1.1.py
+  pyinstaller --onefile --windowed Nodes_Backup_Fleet_Manager_V1.7.py
 
 L'EXE généré dans dist/ est autonome et ne nécessite pas Python installé.
-Taille typique : 30 à 60 Mo selon les dépendances embarquées.
+Taille typique : 15 à 25 Mo selon les dépendances embarquées.
 
 
 DÉPANNAGE
@@ -737,7 +745,7 @@ CHANGELOG
 ### v1.3 (10 mai 2026)
 - **🌐 Système bilingue FR/EN**
   - Sélecteur FR/EN dans l'en-tête (boutons radio)
-  - Persistance langue dans `MBFM.json` (**EN par défaut**)
+  - Persistance langue dans `NBFM.json` (**EN par défaut**)
   - Changement instantané, **sans redémarrage**
   - Aide complète traduite (**13 sections**)
 - **📐 UI optimisée écran portable**
