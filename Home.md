@@ -1,7 +1,7 @@
 > 🇫🇷 **French below — Version française plus bas**
 ***
 
-NODES BACKUP & FLEET MANAGER v1.3
+NODES BACKUP & FLEET MANAGER v1.7
 User and Technical Documentation — Wiki
 =======================================
 
