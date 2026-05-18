@@ -130,6 +130,8 @@ Lets you export several devices one after another without restarting the tool.
 CONTENT OF THE EXPORTED JSON FILE
 =================================
 
+![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_json.jpg)
+
 The NBFM file contains the following sections:
 
 _export_date     : export date/time
@@ -513,43 +515,45 @@ CONTENU DU FICHIER NBFM EXPORTÉ
 
 
 ![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_json.jpg)
+
 Le fichier NBFM contient les sections suivantes :
 
-  _export_date     : date/heure de l'export
-  _app_version     : version du logiciel
-  _schema_version  : version du schéma JSON
+* export_date     : date/heure de l'export
+* app_version     : version du logiciel
+* schema_version  : version du schéma JSON
 
-  owner            : informations sur l'appareil
-    long_name      : nom long (ex: "Jean-Marc")
-    short_name     : nom court + hex MAC (ex: "JMC_5F7B")
-    hw_model       : modèle matériel (ex: "TLORA_V2_1_1P6")
+*   owner            : informations sur l'appareil
+    * long_name      : nom long (ex: "Jean-Marc")
+    * short_name     : nom court + hex MAC (ex: "JMC_5F7B")
+    * hw_model       : modèle matériel (ex: "TLORA_V2_1_1P6")
 
-  local_config     : configuration locale complète
-    lora           : paramètres radio (région, modem preset, fréquence...)
-    bluetooth      : BT activé/désactivé, PIN, mode
-    network        : WiFi SSID/PSK, NTP, Ethernet
-    display        : luminosité, veille, rotation
-    position       : GPS, smart position, broadcast
-    power          : alimentation, sleep, charge
-    device         : mode appareil, rôle, debug
-    security       : clé publique, clé privée, admin_key, flags
 
-  module_config    : modules logiciels
-    mqtt, serial, range_test, telemetry, cannedmessage,
-    audio, remotehardware, neighborinfo, ambientlighting,
-    detectionsensor, paxcounter
+*   local_config     : configuration locale complète
+    * lora           : paramètres radio (région, modem preset, fréquence...)
+    * bluetooth      : BT activé/désactivé, PIN, mode
+    * network        : WiFi SSID/PSK, NTP, Ethernet
+    * display        : luminosité, veille, rotation
+    * position       : GPS, smart position, broadcast
+    * power          : alimentation, sleep, charge
+    * device         : mode appareil, rôle, debug
+    * security       : clé publique, clé privée, admin_key, flags
 
-  channels         : canaux de communication (0 à 7)
-    index          : numéro du canal (0 = primaire)
-    settings.name  : nom du canal
-    settings.psk   : clé de chiffrement AES-256 (hex 32 octets) ou "01" (défaut)
-    settings.module_settings.position_precision : précision GPS partagée
-    role           : 1=PRIMARY, 2=SECONDARY, 0=DISABLED
+*   module_config    : modules logiciels
+    * mqtt, serial, range_test, telemetry, cannedmessage,
+    * audio, remotehardware, neighborinfo, ambientlighting,
+    * detectionsensor, paxcounter
 
-  known_nodes      : liste des nœuds connus du réseau mesh
+*   channels         : canaux de communication (0 à 7)
+    * index          : numéro du canal (0 = primaire)
+    * settings.name  : nom du canal
+    * settings.psk   : clé de chiffrement AES-256 (hex 32 octets) ou "01" (défaut)
+    * settings.module_settings.position_precision : précision GPS partagée
+    * role           : 1=PRIMARY, 2=SECONDARY, 0=DISABLED
 
-  my_info          : informations brutes du nœud local
-  metadata         : métadonnées firmware
+*   known_nodes      : liste des nœuds connus du réseau mesh
+
+*   my_info          : informations brutes du nœud local
+*   metadata         : métadonnées firmware
 
 
 PROFIL FLOTTE
