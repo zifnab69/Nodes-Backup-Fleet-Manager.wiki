@@ -54,7 +54,7 @@ The interface is organized in two main tabs and is EN and FR:
 - “Main” tab: all management operations
 - “Help” tab: built‑in usage guide
 
-_The language choice persists through the creation of an MBFM.json file alongside the executable_
+_The language choice persists through the creation of an NBFM.json file alongside the executable_
 
 ![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_aide.jpg)
 
@@ -81,7 +81,7 @@ File list
 ![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_files.jpg)
 
 
-Displays all MBFM / JSON files ( with .MBFM extension) in the working directory with:
+Displays all NBFM / JSON files ( with .NBFM extension) in the working directory with:
 
 - File name
 - Export date
@@ -98,7 +98,7 @@ Buttons available for the selected file:
 - Edit key fields : modify essential fields (region, modem, owner, channel name)
 - Copy file       : copy the JSON file to another folder
 - Delete          : delete the file
-- Choose another file : browse folders to select a .MBFM
+- Choose another file : browse folders to select a .NBFM
 
 EXPORT (READING FROM DEVICE)
 ============================
@@ -111,7 +111,7 @@ Full config export
 4. A save dialog opens with an automatically suggested name
 File name format: meshtastic_NAME_XXXX_YYYYMMDD_HHMMSS.NBFM
 where NAME = device short_name, XXXX = last 4 hex of MAC address
-Example: meshtastic_JMC_5F7B_20260509_095500.MBFM
+Example: meshtastic_JMC_5F7B_20260509_095500.NBFM
 5. The NBFM file is saved in the working directory
 
 Multi‑node export (sequential)
@@ -130,7 +130,7 @@ Lets you export several devices one after another without restarting the tool.
 CONTENT OF THE EXPORTED JSON FILE
 =================================
 
-The MBFM file contains the following sections:
+The NBFM file contains the following sections:
 
 _export_date     : export date/time
 _app_version     : software version
@@ -196,14 +196,14 @@ Generation:
 
 1. Select a backup file in the list
 2. Click “GENERATE FLEET PROFILE”
-3. The file is saved with the _fleet.MBFM suffix
+3. The file is saved with the _fleet.NBFM suffix
 
 RESTORE (WRITING TO DEVICE)
 ===========================
 
 Single restore
 --------------
-1. Select the MBFM file in the list
+1. Select the NBFM file in the list
 2. Plug in the device and check the COM port
 3. Click “RESTORE selected file → Device”
 4. A confirmation appears showing: file name, type, date, source device
@@ -213,10 +213,10 @@ Single restore
 
 Multi‑node import (serial deployment)
 -------------------------------------
-Deploys the same MBFM file to several devices in succession.
+Deploys the same NBFM file to several devices in succession.
 Uses the file selected in the list (same as single restore).
 
-1. Select the MBFM file in the list
+1. Select the NBFM file in the list
 2. Click “Multi‑node import”
 3. For each device:
     - Plug in the device
@@ -258,7 +258,7 @@ For each channel, the following are restored:
 - PSK key (AES‑256, 32 bytes) — guaranteed full restore
 - module_settings (position_precision, is_muted)
 
-The PSK is stored in hexadecimal in the MBFM and converted to bytes during restore.
+The PSK is stored in hexadecimal in the NBFM and converted to bytes during restore.
 The value “01” corresponds to the Meshtastic default key (unencrypted channel with a known public key).
 
 SECURITY KEY RESTORE
@@ -275,7 +275,7 @@ A full backup allows a complete restore including remote administration capabili
 EDITING KEY FIELDS
 ==================
 
-The “Edit key fields” button (between “View content” and “Copy file”) lets you modify essential fields of a MBFM file without an external editor:
+The “Edit key fields” button (between “View content” and “Copy file”) lets you modify essential fields of a NBFM file without an external editor:
 
 - Long name (long_name)
 - Short name (short_name)
@@ -304,7 +304,7 @@ meshtastic_backup_[YYYYMMDD]_[HHMMSS].NBFM
 BEHAVIOR WHEN A JSON FIELD IS MISSING
 =====================================
 
-If a key is missing from the MBFM (for example adc_multiplier removed manually), the value present on the device remains unchanged during restore.
+If a key is missing from the NBFM (for example adc_multiplier removed manually), the value present on the device remains unchanged during restore.
 This is the standard behavior of the protobuf protocol: missing fields are not reset to zero.
 
 Warning: a field present with the default value of the type (0, false, “”) can in some cases be ignored by protobuf — deleting the line is safer to preserve an existing value.
@@ -325,12 +325,12 @@ No COM port detected
 → Check CH340/CP2102/FTDI drivers depending on model
 → Leave the port field empty for automatic scan
 
-owner section empty in MBFM
+owner section empty in NBFM
 → Wait 2–3 seconds after plugging in before exporting
 → Firmware may take a few seconds to initialize node info
 
 A channel’s PSK is “01” after restore
-→ Check that the MBFM file actually contains a 32‑byte PSK (64 hex chars)
+→ Check that the NBFM file actually contains a 32‑byte PSK (64 hex chars)
 → Write secondary channels before the primary one — handled automatically in v1.1
 
 hw_model empty
@@ -345,7 +345,7 @@ CHANGELOG
 ### v1.3 (May 10, 2026)
 - **🌐 FR/EN bilingual system**
   - FR/EN selector in header (radio buttons)
-  - Language persistence in `MBFM.json` (**EN default**)
+  - Language persistence in `NBFM.json` (**EN default**)
   - Instant switch, **no restart**
   - Full help translated (**13 sections**)
 - **📐 Portable screen optimized UI**
@@ -437,7 +437,7 @@ L'interface est organisée en deux onglets principaux en anglais ou en français
   - Onglet "Principal" : toutes les opérations de gestion
   - Onglet "Aide"      : guide d'utilisation intégré
 
-_Le choix de la langue persiste par la création d'un fichier MBFM.json au niveau de l'exécutable_
+_Le choix de la langue persiste par la création d'un fichier NBFM.json au niveau de l'exécutable_
 
 ![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_aide.jpg)
 
@@ -506,12 +506,12 @@ Export multi-nœuds (séquentiel)
   5. Cliquer "Terminer" pour clore la session
 
 
-CONTENU DU FICHIER MBFM EXPORTÉ
+CONTENU DU FICHIER NBFM EXPORTÉ
 =================================
 
 
 ![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_json.jpg)
-Le fichier MBFM contient les sections suivantes :
+Le fichier NBFM contient les sections suivantes :
 
   _export_date     : date/heure de l'export
   _app_version     : version du logiciel
@@ -585,7 +585,7 @@ RESTAURATION (ÉCRITURE VERS L'APPAREIL)
 
 Restauration unique
 --------------------
-  1. Sélectionner le fichier MBFM dans la liste
+  1. Sélectionner le fichier NBFM dans la liste
   2. Brancher l'appareil et vérifier le port COM
   3. Cliquer "RESTAURER le fichier sélectionné → Appareil"
   4. Une confirmation s'affiche avec : nom du fichier, type, date, appareil source
@@ -595,10 +595,10 @@ Restauration unique
 
 Import multi-nœuds (déploiement en série)
 -------------------------------------------
-  Déploie le même fichier MBFM sur plusieurs appareils successivement.
+  Déploie le même fichier NBFM sur plusieurs appareils successivement.
   Utilise le fichier sélectionné dans la liste (identique à la restauration unique).
 
-  1. Sélectionner le fichier MBFM dans la liste
+  1. Sélectionner le fichier NBFM dans la liste
   2. Cliquer "Import multi-nœuds"
   3. Pour chaque appareil :
      - Brancher l'appareil
@@ -664,7 +664,7 @@ la capacité d'administration à distance.
 =========================
 
 Le bouton "Éditer champs clés" (entre "Voir contenu" et "Copier fichier")
-permet de modifier les champs essentiels d'un fichier MBFM sans éditeur externe :
+permet de modifier les champs essentiels d'un fichier NBFM sans éditeur externe :
   - Nom long (long_name)
   - Nom court (short_name)
   - Région LoRa
@@ -673,7 +673,7 @@ permet de modifier les champs essentiels d'un fichier MBFM sans éditeur externe
   - Suppression de tous les canaux
   - Supprimer le multiplicateur d'énergie  (ADC Multiplier Override)
 
-Les modifications sont sauvegardées directement dans le fichier MBFM sélectionné.
+Les modifications sont sauvegardées directement dans le fichier NBFM sélectionné.
 
 
 NOMMAGE DES FICHIERS
@@ -683,7 +683,7 @@ Les fichiers exportés suivent ce format automatique :
   meshtastic_[short_name]_[YYYYMMDD]_[HHMMSS].NBFM
 
 Exemple :
-  meshtastic_JMC_5F7B_20260509_095500.MBFM
+  meshtastic_JMC_5F7B_20260509_095500.NBFM
 
 Le short_name inclut les 4 derniers caractères hexadécimaux de l'adresse
 MAC de l'appareil, ce qui permet d'identifier chaque nœud de manière unique,
@@ -696,7 +696,7 @@ En cas d'échec de récupération du nom, le format de repli est :
 COMPORTEMENT LORS D'UN CHAMP ABSENT DU NBFM
 =============================================
 
-Si une clé est absente du MBFM (ex: adc_multiplier supprimé manuellement),
+Si une clé est absente du NBFM (ex: adc_multiplier supprimé manuellement),
 la valeur présente dans l'appareil reste inchangée lors de la restauration.
 C'est le comportement standard du protocole protobuf : les champs absents
 ne sont pas remis à zéro.
@@ -723,12 +723,12 @@ Aucun port COM détecté
   → Vérifier les pilotes CH340/CP2102/FTDI selon le modèle
   → Laisser le champ port vide pour un scan automatique
 
-Section owner vide dans le MBFM
+Section owner vide dans le NBFM
   → Attendre 2-3 secondes après branchement avant d'exporter
   → Le firmware peut mettre quelques secondes à initialiser les infos nœud
 
 La PSK d'un canal est "01" après restauration
-  → Vérifier que le fichier MBFM contient bien une PSK de 32 octets (64 hex chars)
+  → Vérifier que le fichier NBFM contient bien une PSK de 32 octets (64 hex chars)
   → Écrire les canaux secondaires avant le primaire — géré automatiquement en v1.1
 
 hw_model vide
