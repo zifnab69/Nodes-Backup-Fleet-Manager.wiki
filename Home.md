@@ -43,7 +43,7 @@ pip install meshtastic pyserial protobuf
 python meshtastic_config_manager_v1.1.py
 
 Installation from EXE:
-Run meshtastic_config_manager_v1.1.exe directly
+Run the .exe  directly
 No Python installation required.
 
 USER INTERFACE
