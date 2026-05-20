@@ -1,9 +1,9 @@
 > 🇫🇷 **French below — Version française plus bas**
 ***
 
-NODES BACKUP & FLEET MANAGER v1.7
+NODES BACKUP & FLEET MANAGER v1.75
 User and Technical Documentation — Wiki
-=======================================
+========================================
 
 PRESENTATION
 ============
@@ -13,12 +13,12 @@ Nodes Backup & fleet Manager is a Python graphical tool (Tkinter) that allows yo
 It is intended for administrators of Meshtastic node fleets who want to manage their configurations in a reproducible, secure way without needing to use the command line.
 
 Author   : zinfab69_fr@yahoo.fr
-Version  : 1.2
+Version  : 1.75
 Language : Python 3.10+
 Interface: Tkinter (native Windows/Linux/macOS GUI)
 Format   : Standalone EXE (PyInstaller) or direct Python script
 
-_I’m not a software developer by training. This tool was built with the help of an AI and a lot of work on my side to design, test, and refine it. If you’re a developer and would like to contribute, any help to keep this project alive and evolving is greatly appreciated._
+_I'm not a software developer by training. This tool was built with the help of an AI and a lot of work on my side to design, test, and refine it. If you're a developer and would like to contribute, any help to keep this project alive and evolving is greatly appreciated._
 
 ![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_Firstpannel.jpg)
 
@@ -40,10 +40,10 @@ Hardware:
 
 Installation from source:
 pip install meshtastic pyserial protobuf
-python meshtastic_config_manager_v1.1.py
+python Nodes_Backup_Fleet_Manager_v1.75.py
 
 Installation from EXE:
-Run the .exe  directly
+Run the .exe directly
 No Python installation required.
 
 USER INTERFACE
@@ -51,8 +51,8 @@ USER INTERFACE
 
 The interface is organized in two main tabs and is EN and FR:
 
-- “Main” tab: all management operations
-- “Help” tab: built‑in usage guide
+- "Main" tab: all management operations
+- "Help" tab: built‑in usage guide
 
 _The language choice persists through the creation of an NBFM.json file alongside the executable_
 
@@ -64,7 +64,7 @@ COM port selection
 - The list of COM ports is detected automatically at startup
 - COM1 is systematically excluded (Windows system port, never a USB device)
 - The first available port is pre‑selected
-- Click “Detect ports” to refresh the list
+- Click "Detect ports" to refresh the list
 - Leaving the field empty = automatic scan of all ports
 
 ![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_port.jpg)
@@ -72,16 +72,15 @@ COM port selection
 Working directory
 -----------------
 - Default: application folder
-- “Choose folder” button to change the location
-- “Open folder” button to open Windows Explorer
+- "Choose folder" button to change the location
+- "Open folder" button to open Windows Explorer
 
 File list
 ---------
 
 ![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_files.jpg)
 
-
-Displays all NBFM / JSON files ( with .NBFM extension) in the working directory with:
+Displays all NBFM / JSON files (with .NBFM extension) in the working directory with:
 
 - File name
 - Export date
@@ -89,15 +88,18 @@ Displays all NBFM / JSON files ( with .NBFM extension) in the working directory 
 - Type (full backup or fleet profile)
 - LoRa region
 - Modem preset
-- Channels (0-1) names
+- **Frequency** (override_frequency if set, otherwise default frequency)
+- Channels (0‑1) names
+
+All columns are sortable by clicking the header (▲▼).
 
 Buttons available for the selected file:
 
-- Refresh         : reload the list
-- View content    : display formatted JSON
-- Edit key fields : modify essential fields (region, modem, owner, channel name)
-- Copy file       : copy the JSON file to another folder
-- Delete          : delete the file
+- Refresh          : reload the list
+- View content     : display formatted JSON
+- Edit key fields  : modify essential fields (see dedicated section)
+- Copy file        : copy the JSON file to another folder
+- Delete           : delete the file
 - Choose another file : browse folders to select a .NBFM
 
 EXPORT (READING FROM DEVICE)
@@ -106,7 +108,7 @@ EXPORT (READING FROM DEVICE)
 Full config export
 ------------------
 1. Plug in the device and select the COM port
-2. Click “EXPORT FULL CONFIG → NBFM”
+2. Click "EXPORT FULL CONFIG → NBFM"
 3. The device is read first
 4. A save dialog opens with an automatically suggested name
 File name format: meshtastic_NAME_XXXX_YYYYMMDD_HHMMSS.NBFM
@@ -118,14 +120,14 @@ Multi‑node export (sequential)
 ------------------------------
 Lets you export several devices one after another without restarting the tool.
 
-1. Click “Multi‑node export (sequential)”
+1. Click "Multi‑node export (sequential)"
 2. A dialog opens for each node:
-    - Select the device’s COM port (COM1 automatically excluded)
-    - “Detect” button to refresh the port list
-    - Click “Export this node”
+    - Select the device's COM port (COM1 automatically excluded)
+    - "Detect" button to refresh the port list
+    - Click "Export this node"
 3. The device is read, then a save dialog opens with an automatically suggested file name (short_name + hex MAC)
-4. Click “Skip” to skip a node
-5. Click “Finish” to end the session
+4. Click "Skip" to skip a node
+5. Click "Finish" to end the session
 
 CONTENT OF THE EXPORTED JSON FILE
 =================================
@@ -139,31 +141,32 @@ _app_version     : software version
 _schema_version  : JSON schema version
 
 owner            : device information
-long_name      : long name (e.g. “Jean‑Marc”)
-short_name     : short name + hex MAC (e.g. “JMC_5F7B”)
-hw_model       : hardware model (e.g. “TLORA_V2_1_1P6”)
+  long_name      : long name (e.g. "Jean‑Marc")
+  short_name     : short name + hex MAC (e.g. "JMC_5F7B")
+  hw_model       : hardware model (e.g. "TLORA_V2_1_1P6")
 
 local_config     : full local configuration
-lora           : radio parameters (region, modem preset, frequency, etc.)
-bluetooth      : BT enabled/disabled, PIN, mode
-network        : WiFi SSID/PSK, NTP, Ethernet
-display        : brightness, sleep, rotation
-position       : GPS, smart position, broadcast
-power          : power, sleep, charging
-device         : device mode, role, debug
-security       : public key, private key, admin_key, flags
+  lora           : radio parameters (region, modem preset, frequency,
+                   override_frequency, etc.)
+  bluetooth      : BT enabled/disabled, PIN, mode
+  network        : WiFi SSID/PSK, NTP, Ethernet
+  display        : brightness, sleep, rotation
+  position       : GPS, smart position, broadcast
+  power          : power, sleep, charging
+  device         : device mode, role, debug
+  security       : public key, private key, admin_key, flags
 
 module_config    : software modules
-mqtt, serial, range_test, telemetry, cannedmessage,
-audio, remotehardware, neighborinfo, ambientlighting,
-detectionsensor, paxcounter
+  mqtt, serial, range_test, telemetry, cannedmessage,
+  audio, remotehardware, neighborinfo, ambientlighting,
+  detectionsensor, paxcounter
 
 channels         : communication channels (0 to 7)
-index          : channel number (0 = primary)
-settings.name  : channel name
-settings.psk   : AES‑256 encryption key (32‑byte hex) or “01” (default)
-settings.module_settings.position_precision : shared GPS precision
-role           : 1=PRIMARY, 2=SECONDARY, 0=DISABLED
+  index          : channel number (0 = primary)
+  settings.name  : channel name
+  settings.psk   : AES‑256 encryption key (32‑byte hex) or "01" (default)
+  settings.module_settings.position_precision : shared GPS precision
+  role           : 1=PRIMARY, 2=SECONDARY, 0=DISABLED
 
 known_nodes      : list of known mesh nodes
 
@@ -181,7 +184,7 @@ Elements removed from the fleet profile:
 
 - owner (long_name, short_name, hw_model)
 - security.public_key and security.private_key
-(each node must keep its own unique key pair)
+  (each node must keep its own unique key pair)
 - network.wifi_ssid and network.wifi_psk
 - my_info, metadata, known_nodes
 - Internal version counters
@@ -189,15 +192,15 @@ Elements removed from the fleet profile:
 Elements kept:
 
 - security.admin_key (shared across the fleet)
-- All LoRa configuration (region, preset, frequency, etc.)
-- All channels with their PSK keys
+- All LoRa configuration (region, preset, frequency, override_frequency, etc.)
+- All channels with their PSK keys (up to 3 channels)
 - Modules, display, BT, position, power, device
 - ADC (by default) can be deleted in "Edit key Fields"
 
 Generation:
 
 1. Select a backup file in the list
-2. Click “GENERATE FLEET PROFILE”
+2. Click "GENERATE FLEET PROFILE"
 3. The file is saved with the _fleet.NBFM suffix
 
 RESTORE (WRITING TO DEVICE)
@@ -207,7 +210,7 @@ Single restore
 --------------
 1. Select the NBFM file in the list
 2. Plug in the device and check the COM port
-3. Click “RESTORE selected file → Device”
+3. Click "RESTORE selected file → Device"
 4. A confirmation appears showing: file name, type, date, source device
 5. Restore runs section by section
 6. A detailed log is displayed at the end
@@ -219,13 +222,13 @@ Deploys the same NBFM file to several devices in succession.
 Uses the file selected in the list (same as single restore).
 
 1. Select the NBFM file in the list
-2. Click “Multi‑node import”
+2. Click "Multi‑node import"
 3. For each device:
     - Plug in the device
     - Select its COM port (COM1 automatically excluded)
-    - Click “Restore this node”
-4. Click “Skip” to skip a node
-5. Click “Finish” when all nodes are processed
+    - Click "Restore this node"
+4. Click "Skip" to skip a node
+5. Click "Finish" when all nodes are processed
 6. Restart each device to apply changes
 
 Fleet profile note: private_key and public_key are not restored (they are absent from the profile), each node keeps its own keys.
@@ -261,14 +264,14 @@ For each channel, the following are restored:
 - module_settings (position_precision, is_muted)
 
 The PSK is stored in hexadecimal in the NBFM and converted to bytes during restore.
-The value “01” corresponds to the Meshtastic default key (unencrypted channel with a known public key).
+The value "01" corresponds to the Meshtastic default key (unencrypted channel with a known public key).
 
 SECURITY KEY RESTORE
 ====================
 
 public_key  : restored from a full backup
 private_key : restored from a full backup
-(absent from fleet profiles — each node has its own pair)
+              (absent from fleet profiles — each node has its own pair)
 admin_key   : always restored (backup AND fleet profile)
 
 The keys allow remote administration of the device.
@@ -277,15 +280,36 @@ A full backup allows a complete restore including remote administration capabili
 EDITING KEY FIELDS
 ==================
 
-The “Edit key fields” button (between “View content” and “Copy file”) lets you modify essential fields of a NBFM file without an external editor:
+The "Edit key fields" button (between "View content" and "Copy file") lets you modify essential fields of a NBFM file without an external editor.
 
+The popup is organized in three sections:
+
+**Owner**
 - Long name (long_name)
 - Short name (short_name)
-- LoRa region
-- Modem preset
-- Channels (names)
-- Delete ann channels
-- Delete ADC
+
+**LoRa**
+- LoRa region (dropdown list)
+- Modem preset (dropdown list)
+- Override frequency in MHz — leave empty to remove the override
+
+**Channels (0, 1 and 2)**
+For each of the three channels:
+- Channel name
+- Encryption key (PSK) in Base64 — same format as the Meshtastic app
+
+Below the channel fields:
+- A hint line reminds that keys must be in Base64 format
+- **Encryption key generator**: one button with a size selector (Default / 128 bits / 256 bits).
+  The generated key appears in a result field for easy copy/paste into any channel key field.
+  - Default: produces `AQ==` (Meshtastic public default key)
+  - 128 bits: generates 16 random bytes (AES‑128)
+  - 256 bits: generates 32 random bytes (AES‑256)
+
+**Advanced cleanup** (checkboxes, applied on save):
+- Remove all channels — keep only default Channel 0
+- Remove the ADC Multiplier Override setting
+- Remove known nodes (known_nodes)
 
 Changes are saved directly into the selected NBFM file.
 
@@ -311,12 +335,12 @@ BEHAVIOR WHEN A JSON FIELD IS MISSING
 If a key is missing from the NBFM (for example adc_multiplier removed manually), the value present on the device remains unchanged during restore.
 This is the standard behavior of the protobuf protocol: missing fields are not reset to zero.
 
-Warning: a field present with the default value of the type (0, false, “”) can in some cases be ignored by protobuf — deleting the line is safer to preserve an existing value.
+Warning: a field present with the default value of the type (0, false, "") can in some cases be ignored by protobuf — deleting the line is safer to preserve an existing value.
 
 BUILDING THE EXECUTABLE
 =======================
 
-pyinstaller --onefile --windowed Nodes_Backup_Fleet8Manager_v1.7.py
+pyinstaller --onefile --windowed Nodes_Backup_Fleet_Manager_v1.75.py
 
 The EXE generated in dist/ is standalone and does not require Python to be installed.
 Typical size: 30 to 60 MB depending on bundled dependencies.
@@ -333,19 +357,38 @@ owner section empty in NBFM
 → Wait 2–3 seconds after plugging in before exporting
 → Firmware may take a few seconds to initialize node info
 
-A channel’s PSK is “01” after restore
+A channel's PSK is "01" after restore
 → Check that the NBFM file actually contains a 32‑byte PSK (64 hex chars)
-→ Write secondary channels before the primary one — handled automatically in v1.1
+→ Write secondary channels before the primary one — handled automatically since v1.1
 
 hw_model empty
 → Firmware too old (< 2.3) or model not recognized in protobuf enum
 → No functional impact
 
-“Cannot import protobuf” error
+"Cannot import protobuf" error
 → pip install --upgrade protobuf meshtastic
 
 CHANGELOG
 =========
+
+### v1.75
+- **📊 New "Frequency" column** in the file list
+  - Displays `override_frequency` if set, otherwise `frequency`
+  - Value shown in MHz, sortable like all other columns
+- **✏ Key fields editor — major overhaul**
+  - LoRa region and Modem preset are now **dropdown lists** (no free-text entry)
+  - New **Override frequency** field (MHz) — leave empty to remove the override
+  - Channel **encryption keys (PSK)** are now editable in Base64 for channels 0, 1 and 2
+  - New **channel 2** section (name + encryption key)
+  - Visual spacing between sections for better readability
+  - **Encryption key generator** redesigned:
+    - Single button with a **size selector** (Default / 128 bits / 256 bits)
+    - Generated key displayed in a **result field** for copy/paste to any channel
+    - Default option produces `AQ==` (Meshtastic public default key)
+  - **Advanced cleanup** section renamed (removed version tag):
+    - New checkbox: **Remove known nodes** (known_nodes)
+- **🐛 Fix**: region and modem preset fields were plain text entries instead of dropdowns — corrected
+
 ### v1.3 (May 10, 2026)
 - **🌐 FR/EN bilingual system**
   - FR/EN selector in header (radio buttons)
@@ -367,7 +410,6 @@ CHANGELOG
 - Side-by-side buttons + portable screen
 - Multi-node export fixed
 
-
 ### v1.2 (May 09, 2026) — Initial source file
 - 📥 **Multi-node import** (batch deployment)
 - 🚀 **Fleet Profile** (stripped config)
@@ -383,9 +425,7 @@ CHANGELOG
 
 
 
-
-
-Nodes Backup & Fleet Manager V1.7
+Nodes Backup & Fleet Manager v1.75
 Wiki — Documentation utilisateur et technique
 ===============================================
 
@@ -402,12 +442,12 @@ gérer leurs configurations de manière reproductible, sécurisée et sans
 nécessiter de ligne de commande.
 
 Auteur   : Zifnab69_fr@yahoo.fr
-Version  : 1.7
+Version  : 1.75
 Langage  : Python 3.10+
 Interface: Tkinter (GUI native Windows/Linux/macOS)
 Format   : EXE autonome (PyInstaller) ou script Python direct
 
-_Je ne suis absolument pas développeur de formation. Ce logiciel a été conçu avec l’aide d’une IA et beaucoup d’efforts de ma part pour le penser, le tester et l’améliorer. Si vous êtes développeur et que vous souhaitez contribuer, toute aide sera la bienvenue pour faire vivre et progresser ce projet._
+_Je ne suis absolument pas développeur de formation. Ce logiciel a été conçu avec l'aide d'une IA et beaucoup d'efforts de ma part pour le penser, le tester et l'améliorer. Si vous êtes développeur et que vous souhaitez contribuer, toute aide sera la bienvenue pour faire vivre et progresser ce projet._
 
 ![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_vueprincipale1.jpg)
 
@@ -427,7 +467,7 @@ Matériel :
 
 Installation depuis le source :
   pip install meshtastic pyserial protobuf
-  python Nodes_Backup_Fleet_Manaber_V1.7.py
+  python Nodes_Backup_Fleet_Manager_v1.75.py
 
 Installation depuis l'EXE :
   Lancer directement NBFM.exe
@@ -437,7 +477,7 @@ Installation depuis l'EXE :
 INTERFACE UTILISATEUR
 =====================
 
-L'interface est organisée en deux onglets principaux en anglais ou en français:
+L'interface est organisée en deux onglets principaux en anglais ou en français :
   - Onglet "Principal" : toutes les opérations de gestion
   - Onglet "Aide"      : guide d'utilisation intégré
 
@@ -470,15 +510,19 @@ Liste des fichiers
     - Type (backup complet ou profil flotte)
     - Région LoRa
     - Preset modem
+    - **Fréquence** (override_frequency si renseignée, sinon fréquence par défaut)
+    - Noms des canaux 0 et 1
+
+  Toutes les colonnes sont triables par clic sur l'en-tête (▲▼).
 
 ![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_files.jpg)
 
   Boutons disponibles sur le fichier sélectionné :
-    - Actualiser       : recharger la liste
-    - Voir contenu     : afficher le JSON formaté
-    - Éditer champs clés : modifier les champs essentiels (région, modem, owner)
-    - Copier fichier   : copier le fichier NBFM dans un autre dossier
-    - Supprimer        : supprimer le fichier
+    - Actualiser           : recharger la liste
+    - Voir contenu         : afficher le JSON formaté
+    - Éditer champs clés   : modifier les champs essentiels (voir section dédiée)
+    - Copier fichier       : copier le fichier NBFM dans un autre dossier
+    - Supprimer            : supprimer le fichier
     - Choisir un autre fichier : parcourir les dossiers pour sélectionner un NBFM
 
 
@@ -513,23 +557,22 @@ Export multi-nœuds (séquentiel)
 CONTENU DU FICHIER NBFM EXPORTÉ
 =================================
 
-
 ![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_json.jpg)
 
 Le fichier NBFM contient les sections suivantes :
 
-* export_date     : date/heure de l'export
-* app_version     : version du logiciel
-* schema_version  : version du schéma JSON
+* _export_date     : date/heure de l'export
+* _app_version     : version du logiciel
+* _schema_version  : version du schéma JSON
 
 *   owner            : informations sur l'appareil
     * long_name      : nom long (ex: "Jean-Marc")
     * short_name     : nom court + hex MAC (ex: "JMC_5F7B")
     * hw_model       : modèle matériel (ex: "TLORA_V2_1_1P6")
 
-
 *   local_config     : configuration locale complète
-    * lora           : paramètres radio (région, modem preset, fréquence...)
+    * lora           : paramètres radio (région, modem preset, fréquence,
+                       override_frequency...)
     * bluetooth      : BT activé/désactivé, PIN, mode
     * network        : WiFi SSID/PSK, NTP, Ethernet
     * display        : luminosité, veille, rotation
@@ -574,11 +617,11 @@ sur n'importe quel nœud de la flotte.
 
 Éléments conservés :
   - security.admin_key (commune à toute la flotte)
-  - Toute la configuration LoRa (région, preset, fréquence...)
-  - Tous les canaux avec leurs clés PSK
+  - Toute la configuration LoRa (région, preset, fréquence, override_frequency...)
+  - Tous les canaux avec leurs clés PSK (jusqu'à 3 canaux)
   - Modules, display, BT, position, power, device
-  - Le multiplicateur d'énergie ADC est conservé par défaut. Il est possible de le supprimer ensuite via "Edit key fields".
-
+  - Le multiplicateur d'énergie ADC est conservé par défaut.
+    Il est possible de le supprimer ensuite via "Éditer champs clés".
 
 Génération :
   1. Sélectionner un fichier backup dans la liste
@@ -670,14 +713,37 @@ la capacité d'administration à distance.
 =========================
 
 Le bouton "Éditer champs clés" (entre "Voir contenu" et "Copier fichier")
-permet de modifier les champs essentiels d'un fichier NBFM sans éditeur externe :
+permet de modifier les champs essentiels d'un fichier NBFM sans éditeur externe.
+
+Le panneau est organisé en trois sections :
+
+**Propriétaire**
   - Nom long (long_name)
   - Nom court (short_name)
-  - Région LoRa
-  - Modem preset
-  - Canaux (noms)
-  - Suppression de tous les canaux
-  - Supprimer le multiplicateur d'énergie  (ADC Multiplier Override)
+
+**LoRa**
+  - Région LoRa (liste déroulante)
+  - Modem preset (liste déroulante)
+  - Fréquence override en MHz — laisser vide pour supprimer l'override
+
+**Canaux (0, 1 et 2)**
+  Pour chacun des trois canaux :
+  - Nom du canal
+  - Clé de chiffrement (PSK) en Base64 — format identique à l'application Meshtastic
+
+  Sous les champs canaux :
+  - Une ligne d'information rappelle que les clés doivent être en Base64
+  - **Générateur de clé de chiffrement** : un bouton avec un sélecteur de taille
+    (Défaut / 128 bits / 256 bits). La clé générée s'affiche dans un champ résultat
+    pour copier/coller vers n'importe quel champ de clé de canal.
+    - Défaut : produit `AQ==` (clé publique par défaut Meshtastic)
+    - 128 bits : génère 16 octets aléatoires (AES-128)
+    - 256 bits : génère 32 octets aléatoires (AES-256)
+
+**Nettoyage avancé** (cases à cocher, appliqué à la sauvegarde) :
+  - Supprimer tous les channels ; garder uniquement Canal 0 par défaut
+  - Supprimer le paramètre ADC (ADC Multiplier Override)
+  - Supprimer les nœuds connus (known_nodes)
 
 Les modifications sont sauvegardées directement dans le fichier NBFM sélectionné.
 
@@ -716,10 +782,10 @@ plus sûr pour préserver une valeur existante.
 COMPILATION EN EXÉCUTABLE
 ==========================
 
-  pyinstaller --onefile --windowed Nodes_Backup_Fleet_Manager_V1.7.py
+  pyinstaller --onefile --windowed Nodes_Backup_Fleet_Manager_v1.75.py
 
 L'EXE généré dans dist/ est autonome et ne nécessite pas Python installé.
-Taille typique : 15 à 25 Mo selon les dépendances embarquées.
+Taille typique : 30 à 60 Mo selon les dépendances embarquées.
 
 
 DÉPANNAGE
@@ -736,7 +802,7 @@ Section owner vide dans le NBFM
 
 La PSK d'un canal est "01" après restauration
   → Vérifier que le fichier NBFM contient bien une PSK de 32 octets (64 hex chars)
-  → Écrire les canaux secondaires avant le primaire — géré automatiquement en v1.1
+  → Écrire les canaux secondaires avant le primaire — géré automatiquement depuis v1.1
 
 hw_model vide
   → Firmware trop ancien (< 2.3) ou modèle non reconnu dans l'enum protobuf
@@ -748,6 +814,24 @@ Erreur "Cannot import protobuf"
 
 CHANGELOG
 ==========
+
+### v1.75
+- **📊 Nouvelle colonne "Fréquence"** dans la liste des fichiers
+  - Affiche `override_frequency` si renseignée, sinon `frequency`
+  - Valeur en MHz, triable comme toutes les autres colonnes
+- **✏ Éditeur champs clés — refonte majeure**
+  - Région LoRa et Modem preset sont désormais des **listes déroulantes** (plus de saisie libre)
+  - Nouveau champ **Fréquence override** (MHz) — laisser vide pour supprimer l'override
+  - Les **clés de chiffrement (PSK)** des canaux sont éditables en Base64 pour les canaux 0, 1 et 2
+  - Nouvelle section **canal 2** (nom + clé de chiffrement)
+  - Espacement visuel entre les sections pour une meilleure lisibilité
+  - **Générateur de clé** refondu :
+    - Un seul bouton avec **sélecteur de taille** (Défaut / 128 bits / 256 bits)
+    - Clé générée affichée dans un **champ résultat** pour copier/coller vers n'importe quel canal
+    - Option Défaut produit `AQ==` (clé publique par défaut Meshtastic)
+  - Section **Nettoyage avancé** renommée (suppression du tag version) :
+    - Nouvelle case à cocher : **Supprimer les nœuds connus** (known_nodes)
+- **🐛 Correction** : les champs région et modem preset étaient en saisie libre au lieu de listes déroulantes
 
 ### v1.3 (10 mai 2026)
 - **🌐 Système bilingue FR/EN**
@@ -769,9 +853,6 @@ CHANGELOG
 - Colonne **"Modem"** + tableau amélioré
 - Boutons côte à côte + écran portable
 - Export multi-nœuds corrigé
-
-### v1.3 (10 mai 2026)
-- Correction `NameError ln_raw` dans export multi
 
 ### v1.2 (09 mai 2026) — Fichier source initial
 - 📥 **Import multi-nœuds** (déploiement série)
