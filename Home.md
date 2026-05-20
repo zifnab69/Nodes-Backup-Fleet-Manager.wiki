@@ -315,6 +315,8 @@ Changes are saved directly into the selected NBFM file.
 
 ![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/0b38d2126ee034f87f8ae66a801327a3683da5d1/ADC.jpg)
 
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/60cd70fce335d9a0dbf63fa76409e8a7882c54af/Modem.jpg)
+
 FILE NAMING
 ===========
 
@@ -748,6 +750,9 @@ Le panneau est organisé en trois sections :
 Les modifications sont sauvegardées directement dans le fichier NBFM sélectionné.
 
 ![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/0b38d2126ee034f87f8ae66a801327a3683da5d1/ADC.jpg)
+
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/60cd70fce335d9a0dbf63fa76409e8a7882c54af/Modem.jpg)
+
 
 NOMMAGE DES FICHIERS
 =====================
