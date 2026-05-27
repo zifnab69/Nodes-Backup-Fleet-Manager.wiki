@@ -20,7 +20,7 @@ Format   : Standalone EXE (PyInstaller) or direct Python script
 
 _I'm not a software developer by training. This tool was built with the help of an AI and a lot of work on my side to design, test, and refine it. If you're a developer and would like to contribute, any help to keep this project alive and evolving is greatly appreciated._
 
-![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_Firstpannel.jpg)
+![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/3249d4e4cbbc04c3adf40bbe6d33a29a242ddb2f/CM_Firstpannel.jpg)
 
 PREREQUISITES
 =============
@@ -68,7 +68,7 @@ COM port selection
 - Click "Detect ports" to refresh the list
 - Leaving the field empty = automatic scan of all ports
 
-![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_port.jpg)
+![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/3249d4e4cbbc04c3adf40bbe6d33a29a242ddb2f/CM_port.jpg)
 
 Working directory
 -----------------
@@ -79,7 +79,7 @@ Working directory
 File list
 ---------
 
-![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_files.jpg)
+![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/3249d4e4cbbc04c3adf40bbe6d33a29a242ddb2f/CM_files.jpg)
 
 Displays all NBFM / JSON files (with .NBFM extension) in the working directory with:
 
@@ -133,7 +133,7 @@ Lets you export several devices one after another without restarting the tool.
 CONTENT OF THE EXPORTED JSON FILE
 =================================
 
-![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_json.jpg)
+![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/3249d4e4cbbc04c3adf40bbe6d33a29a242ddb2f/CM_json.jpg)
 
 The NBFM file contains the following sections:
 
@@ -452,7 +452,7 @@ Format   : EXE autonome (PyInstaller) ou script Python direct
 
 _Je ne suis absolument pas développeur de formation. Ce logiciel a été conçu avec l'aide d'une IA et beaucoup d'efforts de ma part pour le penser, le tester et l'améliorer. Si vous êtes développeur et que vous souhaitez contribuer, toute aide sera la bienvenue pour faire vivre et progresser ce projet._
 
-![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_vueprincipale1.jpg)
+![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/3249d4e4cbbc04c3adf40bbe6d33a29a242ddb2f/CM_vueprincipale1.jpg)
 
 PRÉREQUIS
 =========
@@ -486,7 +486,7 @@ L'interface est organisée en deux onglets principaux en anglais ou en français
 
 _Le choix de la langue persiste par la création d'un fichier NBFM.json au niveau de l'exécutable_
 
-![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_aide.jpg)
+![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/3249d4e4cbbc04c3adf40bbe6d33a29a242ddb2f/CM_aide.jpg)
 
 Sélection du port COM
 ---------------------
@@ -496,7 +496,7 @@ Sélection du port COM
   - Cliquer "Détecter ports" pour actualiser la liste
   - Laisser le champ vide = scan automatique de tous les ports
 
-![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_port.jpg)
+![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/3249d4e4cbbc04c3adf40bbe6d33a29a242ddb2f/CM_port.jpg)
 
 Dossier de travail
 ------------------
@@ -518,7 +518,7 @@ Liste des fichiers
 
   Toutes les colonnes sont triables par clic sur l'en-tête (▲▼).
 
-![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_files.jpg)
+![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/3249d4e4cbbc04c3adf40bbe6d33a29a242ddb2f/CM_files.jpg)
 
   Boutons disponibles sur le fichier sélectionné :
     - Actualiser           : recharger la liste
@@ -560,7 +560,7 @@ Export multi-nœuds (séquentiel)
 CONTENU DU FICHIER NBFM EXPORTÉ
 =================================
 
-![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_json.jpg)
+![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/3249d4e4cbbc04c3adf40bbe6d33a29a242ddb2f/CM_json.jpg)
 
 Le fichier NBFM contient les sections suivantes :
 
