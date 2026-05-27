@@ -20,7 +20,7 @@ Format   : Standalone EXE (PyInstaller) or direct Python script
 
 _I'm not a software developer by training. This tool was built with the help of an AI and a lot of work on my side to design, test, and refine it. If you're a developer and would like to contribute, any help to keep this project alive and evolving is greatly appreciated._
 
-![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/3249d4e4cbbc04c3adf40bbe6d33a29a242ddb2f/CM_Firstpannel.jpg)
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/a27df849a4daddf056448f14d2b23e034a597be1/Images/CM_Firstpannel%201.77.jpg)
 
 PREREQUISITES
 =============
