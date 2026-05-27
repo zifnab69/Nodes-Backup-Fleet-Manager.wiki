@@ -79,7 +79,7 @@ Working directory
 File list
 ---------
 
-![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/3249d4e4cbbc04c3adf40bbe6d33a29a242ddb2f/CM_files.jpg)
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/782e4ee2068b442b35fce1ac8bc7bee6060937f0/Images/Backupfilesv1.77.jpg)
 
 Displays all NBFM / JSON files (with .NBFM extension) in the working directory with:
 
