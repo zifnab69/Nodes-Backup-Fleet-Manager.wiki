@@ -56,7 +56,8 @@ The interface is organized in two main tabs and is EN and FR:
 
 _The language choice persists through the creation of an NBFM.json file alongside the executable_
 
-![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/main/CM_aide.jpg)
+![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/3249d4e4cbbc04c3adf40bbe6d33a29a242ddb2f/Images/CM_aide.jpg)
+
 
 
 COM port selection
