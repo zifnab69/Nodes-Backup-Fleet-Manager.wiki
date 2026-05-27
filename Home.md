@@ -452,7 +452,7 @@ Format   : EXE autonome (PyInstaller) ou script Python direct
 
 _Je ne suis absolument pas développeur de formation. Ce logiciel a été conçu avec l'aide d'une IA et beaucoup d'efforts de ma part pour le penser, le tester et l'améliorer. Si vous êtes développeur et que vous souhaitez contribuer, toute aide sera la bienvenue pour faire vivre et progresser ce projet._
 
-![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/3249d4e4cbbc04c3adf40bbe6d33a29a242ddb2f/CM_vueprincipale1.jpg)
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/a5b74e2e3f281fce2b458d4eb60ab02c5f94e7fd/Images/CM_vueprincipale%201.7.7.jpg)
 
 PRÉREQUIS
 =========
