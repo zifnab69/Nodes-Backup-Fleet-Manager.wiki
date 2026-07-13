@@ -20,7 +20,7 @@ Format   : Standalone EXE (PyInstaller) or direct Python script
 
 _I'm not a software developer by training. This tool was built with the help of an AI and a lot of work on my side to design, test, and refine it. If you're a developer and would like to contribute, any help to keep this project alive and evolving is greatly appreciated._
 
-![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/a27df849a4daddf056448f14d2b23e034a597be1/Images/CM_Firstpannel%201.77.jpg)
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/8a33c1fb4a1bb015f1a9ecbeb21582577a0950fa/Images/CM_Firstpannel%201.77.jpg)
 
 PREREQUISITES
 =============
@@ -56,7 +56,7 @@ The interface is organized in two main tabs and is available in EN and FR:
 
 _The language choice AND the last working directory are persisted in an `NBFM_Config.json` file created next to the executable. The COM port is not stored._
 
-![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/3249d4e4cbbc04c3adf40bbe6d33a29a242ddb2f/Images/CM_aide.jpg)
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/8a33c1fb4a1bb015f1a9ecbeb21582577a0950fa/Images/CM_aide.jpg)
 
 COM port selection
 ------------------
@@ -127,6 +127,8 @@ Lets you export several devices one after another without restarting the tool.
 3. The device is read, then a save dialog opens with an automatically suggested file name (short_name + hex MAC)
 4. Click "Skip" to skip a node
 5. Click "Finish" to end the session
+
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/8a33c1fb4a1bb015f1a9ecbeb21582577a0950fa/Images/MultiNodeExport.jpg)
 
 CONTENT OF THE EXPORTED JSON FILE
 =================================
@@ -288,6 +290,10 @@ The "Edit key fields" button lets you modify essential fields of a NBFM file wit
 - ADC multiplier: editable field + per-device presets menu (`ADC_DEFAULTS`); leave empty to delete the key
 - Advanced cleanup (applied on save): remove all channels (keep only default Channel 0), remove known nodes (known_nodes)
 
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/8a33c1fb4a1bb015f1a9ecbeb21582577a0950fa/Images/ADC.jpg)
+
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/8a33c1fb4a1bb015f1a9ecbeb21582577a0950fa/Images/Modem.jpg)
+
 **"Channels" tab**
 All 8 channels, each with:
 - "Enabled" checkbox → sets the role (SECONDARY if checked, DISABLED otherwise; channel 0 is PRIMARY and locked)
@@ -298,6 +304,7 @@ All 8 channels, each with:
   - Default: produces `AQ==` (Meshtastic public default key)
   - 128 bits: 16 random bytes (AES-128)
   - 256 bits: 32 random bytes (AES-256)
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/8a33c1fb4a1bb015f1a9ecbeb21582577a0950fa/Images/Channels.jpg)
 
 On save, the 8 channels are rebuilt with the correct role, active channels are compacted without gaps (primary at 0, secondaries packed at 1, 2, 3…), and PSK length is validated (a Base64 key must decode to 1/16/32 bytes, otherwise the save is blocked with a warning). Changes are saved directly into the selected NBFM file (a timestamped copy is made in `Backup/` before overwriting).
 
@@ -414,7 +421,7 @@ Format   : EXE autonome (PyInstaller) ou script Python direct
 
 _Je ne suis absolument pas développeur de formation. Ce logiciel a été conçu avec l'aide d'une IA et beaucoup d'efforts de ma part pour le penser, le tester et l'améliorer. Si vous êtes développeur et que vous souhaitez contribuer, toute aide sera la bienvenue pour faire vivre et progresser ce projet._
 
-![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/a5b74e2e3f281fce2b458d4eb60ab02c5f94e7fd/Images/CM_vueprincipale%201.7.7.jpg)
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/8a33c1fb4a1bb015f1a9ecbeb21582577a0950fa/Images/CM_vueprincipale%201.7.7.jpg)
 
 PRÉREQUIS
 =========
@@ -447,7 +454,7 @@ L'interface est organisée en deux onglets principaux, en anglais ou en françai
 
 _Le choix de la langue ET le dernier dossier de travail sont conservés dans un fichier `NBFM_Config.json` créé au niveau de l'exécutable. Le port COM n'y est pas stocké._
 
-![alt](https://github.com/zifnab69/Meshtastic-Configuration-Manager/blob/3249d4e4cbbc04c3adf40bbe6d33a29a242ddb2f/CM_aide.jpg)
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/8a33c1fb4a1bb015f1a9ecbeb21582577a0950fa/Images/CM_aide.jpg)
 
 Sélection du port COM
 ---------------------
@@ -513,6 +520,8 @@ Export multi-nœuds (séquentiel)
      avec le nom de fichier suggéré automatiquement (short_name + hex MAC)
   4. Cliquer "Passer" pour sauter un nœud
   5. Cliquer "Terminer" pour clore la session
+
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/8a33c1fb4a1bb015f1a9ecbeb21582577a0950fa/Images/MultiNodeExport.jpg)
 
 CONTENU DU FICHIER NBFM EXPORTÉ
 =================================
@@ -672,6 +681,10 @@ Le bouton "Éditer champs clés" permet de modifier les champs essentiels d'un f
   - Multiplicateur ADC : champ éditable + menu de presets par appareil (`ADC_DEFAULTS`) ; vide = clé supprimée
   - Nettoyage avancé (appliqué à la sauvegarde) : supprimer tous les canaux (garder uniquement le Canal 0 par défaut), supprimer les nœuds connus (known_nodes)
 
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/8a33c1fb4a1bb015f1a9ecbeb21582577a0950fa/Images/ADC.jpg)
+
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/8a33c1fb4a1bb015f1a9ecbeb21582577a0950fa/Images/Modem.jpg)
+
 **Onglet "Canaux"**
   Les 8 canaux, chacun avec :
   - Case "Activé" → définit le rôle (SECONDARY si coché, DISABLED sinon ; le canal 0 est PRIMARY et verrouillé)
@@ -682,6 +695,8 @@ Le bouton "Éditer champs clés" permet de modifier les champs essentiels d'un f
     - Défaut : produit `AQ==` (clé publique par défaut Meshtastic)
     - 128 bits : 16 octets aléatoires (AES-128)
     - 256 bits : 32 octets aléatoires (AES-256)
+
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/8a33c1fb4a1bb015f1a9ecbeb21582577a0950fa/Images/Channels.jpg)
 
 À la sauvegarde, les 8 canaux sont reconstruits avec le bon rôle, les canaux actifs sont tassés sans trou (primaire en 0, secondaires packés en 1, 2, 3…), et la longueur des PSK est validée (une clé Base64 doit décoder en 1/16/32 octets, sinon la sauvegarde est bloquée avec un avertissement). Les modifications sont sauvegardées directement dans le fichier NBFM sélectionné (une copie horodatée est faite dans `Backup/` avant écrasement).
 
