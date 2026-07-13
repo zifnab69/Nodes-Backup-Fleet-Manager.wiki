@@ -313,6 +313,9 @@ VIEWING / EDITING RAW JSON
 
 "View content" opens the formatted JSON. Tick the "✏ Edit" checkbox to unlock the text area and a "ߒ Save" button. The content is strictly validated with `json.loads` before writing (invalid JSON is refused), and a timestamped copy is made in `Backup/` before overwriting.
 
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/8a33c1fb4a1bb015f1a9ecbeb21582577a0950fa/Images/CM_json.jpg)
+
+
 FILE NAMING
 ===========
 
@@ -704,6 +707,8 @@ VISUALISATION / ÉDITION DU JSON BRUT
 ======================================
 
 "Voir contenu" ouvre le JSON formaté. Cocher la case "✏ Éditer" dégrouille la zone de texte et un bouton "ߒ Enregistrer". Le contenu est validé strictement par `json.loads` avant écriture (JSON invalide refusé), et une copie horodatée est faite dans `Backup/` avant écrasement.
+
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/8a33c1fb4a1bb015f1a9ecbeb21582577a0950fa/Images/CM_json.jpg)
 
 NOMMAGE DES FICHIERS
 =====================
