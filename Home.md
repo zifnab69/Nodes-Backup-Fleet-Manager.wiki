@@ -176,6 +176,8 @@ FLEET PROFILE
 
 The fleet profile is a stripped-down version of a configuration, deployable on any node in the fleet.
 
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/8a33c1fb4a1bb015f1a9ecbeb21582577a0950fa/Images/CM_fleet.jpg)
+
 Elements removed from the fleet profile:
 
 - owner (long_name, short_name, hw_model)
@@ -573,6 +575,8 @@ PROFIL FLOTTE
 
 Le profil flotte est une version épurée d'une configuration, déployable
 sur n'importe quel nœud de la flotte.
+
+![alt](https://github.com/zifnab69/Nodes-Backup-Fleet-Manager/blob/8a33c1fb4a1bb015f1a9ecbeb21582577a0950fa/Images/CM_fleet.jpg)
 
 Éléments supprimés du profil flotte :
   - owner (long_name, short_name, hw_model)
